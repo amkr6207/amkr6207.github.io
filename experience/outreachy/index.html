@@ -10,7 +10,41 @@
   <link href="../../css/style.css" rel="stylesheet">
   <style>
     .internship-article {
-      max-width: 50rem;
+      max-width: 51.25rem;
+      line-height: 1.65;
+    }
+
+    .internship-article section h2 {
+      font-size: 1.625rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .internship-article section h3 {
+      font-size: 1.1875rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contributions li + li {
+      margin-top: 0.375rem;
+    }
+
+    .production-flow li:not(:last-child)::after {
+      content: "";
+      display: block;
+      height: 0.75rem;
+      margin-block: 0.2rem;
+      border-inline-start: 2px solid #3b6e87;
+    }
+
+    @media (min-width: 768px) {
+      .article-contents {
+        columns: 2;
+      }
+
+      .article-contents li {
+        break-inside: avoid;
+      }
     }
 
     .internship-article a {
@@ -32,18 +66,23 @@
 
       <nav aria-labelledby="contents-heading" class="border-top border-bottom py-3 mb-5">
         <h2 id="contents-heading" class="h4">Contents</h2>
-        <ul class="mb-0">
-          <li><a href="#overview">Internship overview</a></li>
-          <li><a href="#project">Project overview</a></li>
-          <li><a href="#frontend">Frontend development</a></li>
-          <li><a href="#backend">Backend development</a></li>
-          <li><a href="#deployment">CI/CD and deployment</a></li>
-          <li><a href="#challenges">Technical challenges</a></li>
-          <li><a href="#accessibility">Accessibility and continued contributions</a></li>
-          <li><a href="#references">Selected contributions and references</a></li>
-          <li><a href="#lessons">Lessons learned</a></li>
+        <ul class="article-contents mb-0">
+          <li><a href="#overview">Internship Overview</a></li>
+          <li><a href="#project">Project Overview</a></li>
+          <li><a href="#frontend">Frontend and UI Redesign</a></li>
+          <li><a href="#htmx">HTMX Integration and Form Dialogs</a></li>
+          <li><a href="#backend">Backend Architecture</a></li>
+          <li><a href="#api">API Improvements and Data Integrity</a></li>
+          <li><a href="#documentation">Documentation</a></li>
+          <li><a href="#deployment">CI/CD and OpenShift Deployment</a></li>
+          <li><a href="#other">Bug Reports and Other Contributions</a></li>
+          <li><a href="#challenges">Technical Challenges</a></li>
+          <li><a href="#impact">Impact on the Open-Source Community</a></li>
+          <li><a href="#accessibility">Accessibility and Continued Contributions</a></li>
+          <li><a href="#lessons">Lessons Learned</a></li>
         </ul>
       </nav>
+
 
       <section id="overview" class="mb-5">
         <h2>Internship Overview</h2>
@@ -53,6 +92,7 @@
           <dt class="col-sm-4">Team</dt><dd class="col-sm-8">Fedora Infrastructure</dd>
           <dt class="col-sm-4">Project</dt><dd class="col-sm-8">Fedora Release Schedule Planner</dd>
           <dt class="col-sm-4">Duration</dt><dd class="col-sm-8">May–August 2026</dd>
+          <dt class="col-sm-4">Pre-internship contributions</dt><dd class="col-sm-8">March–April 2026</dd>
           <dt class="col-sm-4">Mentor</dt><dd class="col-sm-8">Tomáš Hrčka</dd>
           <dt class="col-sm-4">Location</dt><dd class="col-sm-8">Remote</dd>
         </dl>
@@ -60,148 +100,233 @@
 
       <section id="project" class="mb-5">
         <h2>Project Overview</h2>
-        <p>The Fedora Release Schedule Planner helps release engineers organize a release into schedules, milestones,
-          and tasks. It gives them a place to track dates, see what is complete, and understand which tasks depend on
-          others. The timeline puts those dependencies in the context of the release calendar.</p>
-        <p>I started contributing in March 2026 with API fixes, validation, and documentation. During the internship,
-          I redesigned the web interface, reorganized the FastAPI code, and set up automated builds and deployment
-          with the Fedora Infrastructure team.</p>
+        <p>The Fedora Release Schedule Planner organizes a release into schedules, milestones, and tasks. Release engineers
+          use it to track deadlines, see what is complete, and understand which tasks depend on others. A timeline shows how
+          those dependencies fit into the release calendar.</p>
+        <p>During the March–April contribution period, I worked on API validation, data integrity, and developer
+          documentation. During the May–August internship, I redesigned the interface, reorganized the FastAPI application,
+          and helped build and verify the delivery pipeline with Fedora Infrastructure.</p>
+        <p id="references"><a href="https://codeberg.org/fedora/release-schedule-planner">Project repository</a> ·
+          <a href="https://humaton.fedorapeople.org/outreachy/amkr6207-internship-summary.md">Internship summary hosted by my mentor</a></p>
       </section>
 
       <section id="frontend" class="mb-5">
-        <h2>Frontend Development</h2>
-        <p>I redesigned the schedule list and the schedule, milestone, and task detail pages using Bootstrap and Jinja2.
-          The schedule list gained search, status and date filters, and sorting. The detail pages use responsive layouts
-          to show milestone progress, task status, and parent and subtask relationships.</p>
-        <p>The Gantt timeline positions milestone and task bars by date with CSS and draws dependency arrows with SVG.
-          Users can switch between day, week, and month views. A structured table presents the same schedule data
-          for readers who need a tabular view.</p>
-        <p>I used HTMX to submit forms and refresh the affected part of the page. Shared Jinja2 macros handle dialogs,
-          pagination, breadcrumbs, and status badges. Create and edit dialogs display server validation errors inline.</p>
+        <h2>Frontend and UI Redesign</h2>
+        <p>I built responsive, server-rendered views using Bootstrap and Jinja2. The schedule list helps users find the
+          right release, the detail pages show progress and task relationships, and the new Gantt view makes dependencies
+          visible across calendar dates.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/437">#437</a> — Redesigned the schedule list with milestone and task totals, completion summaries, responsive card and table views, and search, sorting, and date-range filters.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/438">#438</a> — Added date ranges and completion indicators to schedule details, with expandable milestones and inline task previews.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/439">#439</a> — Built the Gantt timeline with CSS-positioned bars, SVG dependency arrows, a today marker, day/week/month zoom, and a table view.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/441">#441</a> — Redesigned milestone details with task progress, formatted dates, and a responsive task table with filters and sorting.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/442">#442</a> — Removed the duplicated milestone block from the schedule overview.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/458">#458</a> — Redesigned task details to show metadata, quick status controls, parent and subtask links, dependencies, and external references.</li>
+        </ul>
+      </section>
+
+      <section id="htmx" class="mb-5">
+        <h2>HTMX Integration and Form Dialogs</h2>
+        <p>HTMX lets the browser submit a form and update the affected part of a server-rendered page. I started with the
+          schedule detail page and then standardized the dialog patterns used by creation and editing forms.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/430">#430</a> — Vendored HTMX and prototyped asynchronous add, edit, and delete forms on the schedule detail page.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/482">#482</a> — Standardized forms with a shared dialog macro, date-range checks, a Fedora group selector for assignees, submit indicators, and inline server validation errors.</li>
+        </ul>
       </section>
 
       <section id="backend" class="mb-5">
-        <h2>Backend Development</h2>
-        <p>I split the FastAPI routes into separate HTML and API modules for authentication, schedules, milestones,
-          and tasks. Both sets of routes support server-side search, filtering, and sorting, so they can return
-          the requested results without sending the entire list to the browser.</p>
-        <p>The application uses SQLAlchemy to model relationships between schedules, milestones, and tasks, and Pydantic
-          schemas to validate API input. I fixed cases where duplicate schedules returned a server error instead
-          of <code>409 Conflict</code>, rejected invalid task statuses, and prevented schedule updates from changing
-          the primary key. I also fixed partial updates so callers could explicitly clear nullable fields.</p>
+        <h2>Backend Architecture</h2>
+        <p>I split the FastAPI application into route modules and moved presentation logic into shared Jinja2 helpers.
+          HTML pages and API clients use the same server-side query options for schedules, milestones, and tasks.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/425">#425</a> — Separated authentication, schedule, milestone, and task routes into HTML and API modules under <code>app/routes/</code>.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/426">#426</a> — Added server-side search, status filtering, and configurable sort order to the HTML and API routes.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/427">#427</a> — Added shared date filters for readable, short, ISO, and relative dates across templates.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/428">#428</a> — Created reusable macros for dialogs, breadcrumbs, flash messages, pagination, dates, and status badges.</li>
+        </ul>
+      </section>
+
+      <section id="api" class="mb-5">
+        <h2>API Improvements and Data Integrity</h2>
+        <p>I worked on the boundary between Pydantic request validation and SQLAlchemy persistence. These changes made
+          invalid requests return useful client errors and clarified how updates handle identifiers and nullable fields.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/314">#314</a> — Restricted task status to valid enum values at request validation.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/316">#316</a> — Returned <code>409 Conflict</code> when a schedule create or update would produce a duplicate.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/317">#317</a> — Added task hierarchy and metadata fields for a parent task, an external link, and notes.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/330">#330</a> — Prevented a schedule update from changing its primary key.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/338">#338</a> — Returned <code>422</code> for unsupported nested milestones in a schedule create request.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/346">#346</a> — Returned <code>422</code> for unsupported nested tasks in a milestone create request.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/348">#348</a> — Allowed clients to clear nullable fields explicitly when updating a record.</li>
+        </ul>
+      </section>
+
+      <section id="documentation" class="mb-5">
+        <h2>Documentation</h2>
+        <p>I documented the data layer and the conventions contributors encounter when changing persistence code or request schemas.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/259">#259</a> — Documented the responsibilities of the shared <code>CRUDService</code> class.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/288">#288</a> — Explained the SQLAlchemy relationships between schedules, milestones, and tasks.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/298">#298</a> — Clarified the differences between the Pydantic schedule schemas.</li>
+        </ul>
       </section>
 
       <section id="deployment" class="mb-5">
-        <h2>CI/CD and Deployment</h2>
+        <h2>CI/CD and OpenShift Deployment</h2>
+        <p>Delivery involved two layers. Forgejo CI checked repository changes. Fedora Konflux built and tested the
+          container images that could be promoted to Fedora Comunishift, an OpenShift cluster.</p>
 
-        <h3 class="h5 mt-3">Konflux onboarding</h3>
-        <p>In Fedora’s tenant configuration repository, I added the Kubernetes namespace, resource quota, role-based
-          access controls, and an Argo CD application to apply the tenant configuration. I defined separate Konflux
-          Application and Component resources for staging and production. Staging builds from <code>stg</code> and
-          production builds from <code>prod</code>. Each environment has its own <code>ImageRepository</code> resource
-          to provision a public Quay.io image repository.</p>
+        <h3>Forgejo CI</h3>
+        <p>I worked on code formatting checks, dependency caching with <code>uv</code>, and the runner configuration
+          used to execute the checks.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/429">#429</a> — Added a Ruff format check to CI.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/455">#455</a> — Removed the problematic <code>uv</code> cache step from the Forgejo workflow.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/456">#456</a> — Configured the Forgejo workflow to run on the <code>codeberg-small</code> runner.</li>
+        </ul>
 
-        <h3 class="h5 mt-3">Builds and tests</h3>
-        <p>I configured a source control secret for Codeberg authentication and verified that Pipelines as Code
-          could process repository events. The Tekton pipeline definitions live in <code>.tekton/</code>. They build
-          the container from the project’s Dockerfile and publish tagged images to Quay.io. I added an integration
-          test pipeline and a health endpoint, then configured mandatory smoke tests in both environments. The smoke
-          tests start the application container and check that it responds.</p>
+        <h3>Konflux tenant configuration</h3>
+        <p>I helped provision the Kubernetes tenant with a namespace, resource quota, role-based access controls,
+          CODEOWNERS, and an Argo CD application. Staging and production use separate Konflux Applications and Components
+          that watch <code>stg</code> and <code>prod</code>, respectively. Each environment has an <code>ImageRepository</code>
+          resource for its public Quay.io repository. I configured the Codeberg source control secret and verified that
+          Pipelines as Code could process repository events.</p>
+        <ul class="contributions">
+          <li><a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/202">!202</a> — Set up the tenant namespace, quota, access controls, Argo CD application, and ownership.</li>
+          <li><a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/211">!211</a> — Defined separate staging and production Application and Component resources.</li>
+          <li><a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/215">!215</a> — Provisioned separate public Quay image repositories.</li>
+          <li><a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/226">!226</a> — Made the staging and production smoke-test scenarios mandatory.</li>
+        </ul>
 
-        <h3 class="h5 mt-3">Production deployment</h3>
-        <p>Changes were promoted from <code>main</code> to <code>prod</code> through pull requests. The production Quay
-          image feeds the <code>rsp:latest</code> ImageStream in Fedora Comunishift. An ImageStream update triggers a
-          rollout of the OpenShift Deployment. The application uses persistent storage for SQLite, health probes,
-          and a public HTTPS Route.</p>
+        <h3>Konflux-generated pipeline pull requests</h3>
+        <p>After onboarding, Konflux generated the initial Tekton definitions in <code>.tekton/</code> for each
+          environment. These build from the project Dockerfile and publish images to Quay.io.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/462">#462</a> — Initial staging pipeline generated by Konflux.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/463">#463</a> — Initial production pipeline generated by Konflux.</li>
+        </ul>
 
-        <figure class="border rounded p-3 my-4">
-          <figcaption class="fw-bold mb-2">Verified production flow</figcaption>
-          <ol class="list-unstyled mb-0" role="list">
-            <li><code>main</code><span class="d-block" aria-hidden="true">↓</span></li>
-            <li><code>prod</code><span class="d-block" aria-hidden="true">↓</span></li>
-            <li>Konflux build and tests<span class="d-block" aria-hidden="true">↓</span></li>
-            <li>Quay production image<span class="d-block" aria-hidden="true">↓</span></li>
-            <li><code>rsp:latest</code> ImageStream<span class="d-block" aria-hidden="true">↓</span></li>
-            <li>Comunishift Deployment<span class="d-block" aria-hidden="true">↓</span></li>
-            <li>Public HTTPS Route</li>
+        <h3>Pipeline implementation</h3>
+        <p>I added an integration-test pipeline and a health endpoint so smoke tests could start the application
+          container and check its response. The image-tagging work gave OpenShift a production tag it could track.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/468">#468</a> — Added the integration-test pipeline and health endpoint.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/473">#473</a> — Added the <code>latest</code> tag to production images alongside the commit-SHA tag.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/474">#474</a> — Passed <code>latest</code> directly to the Tekton <code>apply-tags</code> task so it would be applied.</li>
+        </ul>
+
+        <h3>Branch synchronization</h3>
+        <p>Synchronization pull requests promoted changes from <code>main</code> to the staging and production
+          branches. This let the same changes run through the two environments’ individual build and smoke tests.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/466">#466</a> — Synchronized pipeline changes for staging.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/467">#467</a> — Synchronized pipeline changes for production.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/470">#470</a> — Promoted the container startup fix to staging.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/471">#471</a> — Promoted the container startup fix to production.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/475">#475</a> — Synchronized <code>main</code> into <code>prod</code> to verify the deployment.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/478">#478</a> — Promoted the proxy-header change from <code>main</code> to <code>prod</code>.</li>
+        </ul>
+
+        <h3>Production deployment</h3>
+        <p>Konflux publishes the production image to Quay.io. In Comunishift, <code>rsp:latest</code> is the
+          ImageStream tag that tracks the production image. An update to that tag triggers the OpenShift Deployment.
+          The application uses persistent storage for SQLite, health probes, and an edge-terminated HTTPS Route.</p>
+
+        <figure class="production-flow border rounded p-3 my-4">
+          <figcaption class="fw-bold mb-3">Verified production flow</figcaption>
+          <ol class="mb-0 ps-4">
+            <li><code>main</code> — source branch</li>
+            <li><code>prod</code> — production promotion branch</li>
+            <li>Konflux builds the container and runs tests</li>
+            <li>Quay.io publishes the production image</li>
+            <li>The <code>rsp:latest</code> ImageStream tag updates</li>
+            <li>The Comunishift Deployment rolls out the new image</li>
+            <li>The public HTTPS Route serves the application</li>
           </ol>
         </figure>
-        <p><a href="https://codeberg.org/fedora/release-schedule-planner/issues/444">CI/CD Epic #444 and production verification</a></p>
+
+        <p>The linked issues track the overall work and the deployment task:
+          <a href="https://codeberg.org/fedora/release-schedule-planner/issues/444">CI/CD Epic #444</a> and
+          <a href="https://codeberg.org/fedora/release-schedule-planner/issues/452">OpenShift deployment issue #452</a>.</p>
+      </section>
+
+      <section id="other" class="mb-5">
+        <h2>Bug Reports and Other Contributions</h2>
+        <h3>Bug reports</h3>
+        <p>I filed reports on planner behavior during the contribution period. The linked records contain the original
+          issue descriptions and discussion.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/305">#305</a> — Reported a server error when required schedule fields were explicitly null.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/307">#307</a> — Reported that invalid task statuses passed schema validation.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/315">#315</a> — Reported that duplicate schedules returned a server error instead of a conflict.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/329">#329</a> — Reported that an update request could change the schedule identifier.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/337">#337</a> — Reported a server error when a schedule creation request included nested milestones.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/340">#340</a> — Reported a server error when a milestone creation request included nested tasks.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/347">#347</a> — Reported that updates discarded explicit null values intended to clear fields.</li>
+        </ul>
+
+        <h3>Application fixes</h3>
+        <p>I also worked on login state and a missing browser icon.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/431">#431</a> — Moved OIDC login state from an in-memory store to session state.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/436">#436</a> — Fixed the application favicon by using a local asset.</li>
+        </ul>
+
+        <h3>Code review</h3>
+        <p>I reviewed other contributors’ changes and looked for issues in loading states, style interactions,
+          and keyboard access. Examples include <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/480">#480 on HTMX loading states</a> and
+          <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/484">#484 on dark mode</a>.</p>
       </section>
 
       <section id="challenges" class="mb-5">
         <h2>Technical Challenges</h2>
-        <dl class="mb-0">
-          <dt>The application sidecar was OOMKilled during integration tests.</dt>
-          <dd>The container command ran <code>uv</code> synchronization at startup, which exhausted the sidecar’s
-            memory. I changed the command to launch FastAPI directly with the dependencies already installed in the
-            image. After promoting the fix, the staging and production integration tests passed.</dd>
+        <p>Smoke testing and production rollout exposed failures that depended on how the application was launched
+          and how requests reached it. The fixes addressed each problem at the layer that caused it.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/469">#469</a> — The integration-test sidecar was OOMKilled while running
+            <code>uv</code> synchronization at startup. I changed the container to launch FastAPI directly with
+            dependencies already installed in the image. After promotion, the integration tests passed in both environments.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/477">#477</a> — The edge-terminated Route forwarded requests after TLS termination.
+            I enabled proxy header handling so FastAPI could recognize the original HTTPS scheme and generate working
+            static asset URLs.</li>
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/452">Deployment issue #452</a> — I removed the old <code>rsp</code> BuildConfig so a
+            build from the legacy branch could no longer overwrite the Quay image used by the ImageStream.</li>
+        </ul>
+      </section>
 
-          <dt>Static files failed to load behind the HTTPS Route.</dt>
-          <dd>The OpenShift Route terminated TLS before forwarding requests to the container. I enabled proxy header
-            handling so the application could recognize the original HTTPS scheme and serve pages with working
-            static asset URLs.</dd>
-
-          <dt>A legacy BuildConfig could overwrite the deployed image.</dt>
-          <dd>I removed the old <code>rsp</code> BuildConfig so builds from the legacy deployment branch could no longer
-            replace the Quay image used by the ImageStream.</dd>
-        </dl>
+      <section id="impact" class="mb-5">
+        <h2>Impact on the Open-Source Community</h2>
+        <ul class="contributions">
+          <li><strong>Fedora release engineering:</strong> Release engineers can track milestone progress, filter tasks,
+            read dependencies on a timeline, and edit release information through the web interface.</li>
+          <li><strong>Fedora Infrastructure:</strong> Separate staging and production builds, smoke tests, and image-based
+            deployment give the team a repeatable way to deliver changes.</li>
+          <li><strong>Contributors:</strong> Smaller route modules and reusable templates provide a consistent place to
+            extend the application.</li>
+          <li><strong>Downstream users:</strong> The server-rendered views and the CSS and SVG timeline provide working
+            examples of adding interactive features to a Python application.</li>
+        </ul>
       </section>
 
       <section id="accessibility" class="mb-5">
         <h2>Accessibility and Continued Contributions</h2>
-        <p>I became a maintainer of the planner after completing Outreachy in August 2026. I continue contributing
-          in collaboration with Fedora Infrastructure.</p>
-        <p>In December 2026, <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/485">PR #485</a> merged
-          into <code>main</code>. It added a skip link, improved form labels and heading structure, and made dialogs
-          focus the first input on open and restore focus on close. It also improved keyboard focus styles and color
-          contrast, refined the structured Gantt table, and added regression tests for accessibility changes.</p>
-      </section>
-
-      <section id="references" class="mb-5">
-        <h2>Selected Contributions and References</h2>
-        <ul>
-          <li>Frontend:
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/437">schedule list redesign (#437)</a>,
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/439">Gantt timeline (#439)</a>, and
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/482">shared form dialogs (#482)</a>.
-          </li>
-          <li>Backend:
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/425">FastAPI route split (#425)</a>,
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/426">server-side filtering and sorting (#426)</a>, and
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/316">duplicate schedule handling (#316)</a>.
-          </li>
-          <li>Konflux tenant configuration:
-            <a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/202">tenant setup (!202)</a>,
-            <a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/211">staging and production resources (!211)</a>,
-            <a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/215">Quay image repositories (!215)</a>, and
-            <a href="https://gitlab.com/fedora/infrastructure/konflux/tenants-config/-/merge_requests/226">mandatory smoke tests (!226)</a>.
-          </li>
-          <li>Delivery:
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/468">integration tests (#468)</a>,
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/469">container startup (#469)</a>,
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/477">OpenShift proxy headers (#477)</a>, and
-            <a href="https://codeberg.org/fedora/release-schedule-planner/issues/452">automated OpenShift deployment (#452)</a>.
-          </li>
-          <li>Accessibility:
-            <a href="https://codeberg.org/fedora/release-schedule-planner/pulls/485">interface accessibility improvements (#485)</a>.
-          </li>
-        </ul>
-        <ul class="mb-0">
-          <li><a href="https://codeberg.org/fedora/release-schedule-planner">Fedora Release Schedule Planner repository</a></li>
-          <li><a href="https://codeberg.org/fedora/release-schedule-planner/issues/444">Konflux CI/CD and OpenShift deployment epic (#444)</a></li>
-          <li><a href="https://humaton.fedorapeople.org/outreachy/amkr6207-internship-summary.md">Outreachy internship summary</a></li>
+        <p>I became a maintainer after completing Outreachy in August 2026 and continued contributing with Fedora
+          Infrastructure. The accessibility work below was merged into <code>main</code> on <time datetime="2026-12-11">December 11, 2026</time>.</p>
+        <ul class="contributions">
+          <li><a href="https://codeberg.org/fedora/release-schedule-planner/pulls/485">#485</a> — Added skip navigation, improved form labels and heading structure, managed dialog focus on open and close, improved focus visibility and contrast, refined the Gantt table, and added regression tests.</li>
         </ul>
       </section>
 
       <section id="lessons">
         <h2>Lessons Learned</h2>
-        <p>Working across FastAPI, Jinja2, and HTMX taught me how to organize a server-rendered application and keep
-          validation consistent between its forms and API. Setting up Konflux and OpenShift taught me to follow a
-          change through branch promotion, container builds, smoke tests, and deployment.</p>
-        <p>Reviewing patches and responding to feedback taught me to keep changes focused and test the way people
-          use the interface. The accessibility work made that concrete: a dialog needs to return focus after closing,
-          and a timeline needs a representation that people can navigate without relying on the visual chart.</p>
+        <p>Building server-rendered views taught me how to divide responsibilities among FastAPI routes, Jinja2
+          templates, and HTMX updates. The API fixes showed me how explicit validation and status codes make failures
+          easier for clients to understand.</p>
+        <p>Konflux and OpenShift made me follow a change from branch promotion through image tagging, integration
+          tests, and rollout. Code review taught me to keep patches focused and reproduce what users experience.
+          The accessibility work made that concrete: dialog focus needs to return to the control that opened it, and
+          the timeline needs a usable table for people who cannot rely on the chart.</p>
       </section>
     </article>
   </main>
