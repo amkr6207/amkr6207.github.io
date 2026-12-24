@@ -29,12 +29,24 @@
       margin-top: 0.375rem;
     }
 
-    .production-flow li:not(:last-child)::after {
-      content: "";
+    .production-flow ol {
+      max-width: 26rem;
+      margin-inline: auto;
+      padding: 0;
+      list-style: none;
+      text-align: center;
+    }
+
+    .production-flow .flow-step {
       display: block;
-      height: 0.75rem;
-      margin-block: 0.2rem;
-      border-inline-start: 2px solid #3b6e87;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid #dee2e6;
+    }
+
+    .production-flow .flow-arrow {
+      display: block;
+      line-height: 1.25;
+      margin-block: 0.15rem;
     }
 
     @media (min-width: 768px) {
@@ -229,20 +241,38 @@
         </ul>
 
         <h3>Production deployment</h3>
-        <p>Konflux publishes the production image to Quay.io. In Comunishift, <code>rsp:latest</code> is the
+        <p>Konflux pushes the production image to Quay.io. In Comunishift, <code>rsp:latest</code> is the
           ImageStream tag that tracks the production image. An update to that tag triggers the OpenShift Deployment.
           The application uses persistent storage for SQLite, health probes, and an edge-terminated HTTPS Route.</p>
 
         <figure class="production-flow border rounded p-3 my-4">
           <figcaption class="fw-bold mb-3">Verified production flow</figcaption>
-          <ol class="mb-0 ps-4">
-            <li><code>main</code> — source branch</li>
-            <li><code>prod</code> — production promotion branch</li>
-            <li>Konflux builds the container and runs tests</li>
-            <li>Quay.io publishes the production image</li>
-            <li>The <code>rsp:latest</code> ImageStream tag updates</li>
-            <li>The Comunishift Deployment rolls out the new image</li>
-            <li>The public HTTPS Route serves the application</li>
+          <ol class="mb-0" role="list">
+            <li>
+              <span class="flow-step"><code>main</code> — Source branch</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li>
+              <span class="flow-step"><code>prod</code> — Production branch</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li>
+              <span class="flow-step">Konflux — Container build and integration tests</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li>
+              <span class="flow-step">Quay.io — Production container image</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li>
+              <span class="flow-step">OpenShift — <code>rsp:latest</code> ImageStream</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li>
+              <span class="flow-step">Comunishift — Deployment rollout</span>
+              <span class="flow-arrow" aria-hidden="true">↓</span>
+            </li>
+            <li><span class="flow-step">Public HTTPS Route</span></li>
           </ol>
         </figure>
 
