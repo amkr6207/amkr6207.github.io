@@ -198,7 +198,7 @@
               <li>Redesigned the application UI and developed an interactive Gantt chart using HTMX, Jinja2 and Bootstrap.</li>
               <li>Refactored backend architecture and improved REST APIs using FastAPI.</li>
               <li>Implemented staging and production CI/CD pipelines using Konflux and Tekton.</li>
-              <li>Automated container image publishing to Quay.io and deployment to OpenShift using ImageStreams.</li>
+              <li>Automated container image publishing to Quay.io and production deployment to OpenShift using ImageStreams.</li>
             </ul>
             <p><a href="https://codeberg.org/fedora/release-schedule-planner/issues/444">Fedora CI/CD implementation epic</a></p>
             <p><a href="experience/outreachy/">View Internship Details</a></p>
@@ -224,32 +224,12 @@
 
         <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
           <div class="flex-grow-1">
-            <h3 class="mb-0">Realtime Collaborative Document Editor</h3>
-            <div class="subheading mb-3">React, Node.js, Socket.io</div>
-            <p>A comprehensive document editing platform supporting multiple users in real-time. Features include rich
-              text editing, document persistence, and live cursor tracking, mirroring key functionalities of Google
-              Docs.</p>
-            <a href="#" class="project-link">View Code</a>
-          </div>
-        </div>
-
-        <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="flex-grow-1">
-            <h3 class="mb-0">Distributed Systems in Go</h3>
-            <div class="subheading mb-3">Golang, Docker, gRPC</div>
-            <p>Implemented a distributed key-value store with raft consensus algorithm. Designed for high availability
-              and partition tolerance, demonstrating core concepts of distributed computing.</p>
-            <a href="#" class="project-link">View Code</a>
-          </div>
-        </div>
-
-        <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="flex-grow-1">
-            <h3 class="mb-0">AI Workflow Assistant</h3>
-            <div class="subheading mb-3">Python, OpenCV, LLMs</div>
-            <p>An experimental desktop assistant that observes user workflows via screen capture and automates
-              repetitive tasks using local Large Language Models and computer vision.</p>
-            <a href="#" class="project-link">View Code</a>
+            <h3 class="mb-0">Multimodal RAG Chatbot</h3>
+            <div class="subheading mb-3">Python, Streamlit, LangChain, MongoDB Atlas Vector Search, Groq, Hugging Face, PyMuPDF, PyPDF</div>
+            <p>A Streamlit chatbot that lets users upload PDFs and ask questions about selected documents. It indexes
+              text and captions generated for embedded images, then uses vector search to retrieve relevant context
+              for a Groq-hosted model. Answers list the filenames and page numbers of the retrieved sources.</p>
+            <a href="https://github.com/amkr6207/Multimodal-RAG-Chatbot" class="project-link">View Code</a>
           </div>
         </div>
 
