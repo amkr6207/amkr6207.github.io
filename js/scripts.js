@@ -7,28 +7,46 @@
 // Scripts
 // 
 
-window.addEventListener('DOMContentLoaded', event => {
+window.addEventListener('DOMContentLoaded', () => {
+    const menu = document.querySelector('#navbarResponsive');
+    const navigation = menu?.querySelector('.navbar-nav');
+    const toggler = document.querySelector('#sideNav .navbar-toggler');
+    const { ScrollSpy, Collapse } = window.bootstrap || {};
+    if (!navigation || !ScrollSpy) return;
 
-    // Activate Bootstrap scrollspy on the main nav element
-    const sideNav = document.body.querySelector('#sideNav');
-    if (sideNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#sideNav',
-            rootMargin: '0px 0px -40%',
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
+    const links = menu.querySelectorAll('.nav-link');
+    window.addEventListener('activate.bs.scrollspy', () => {
+        links.forEach(link => {
+            if (link.classList.contains('active')) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
             }
         });
+    });
+
+    new ScrollSpy(document.body, {
+        target: navigation,
+        // Track short sections independently as they reach the top of the page.
+        rootMargin: '0px 0px -80%',
+        threshold: [0],
+    });
+
+    if (!toggler || !Collapse) return;
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.getComputedStyle(toggler).display !== 'none' && menu.classList.contains('show')) {
+                Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+            }
+        });
+    });
+
+    menu.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.classList.contains('show')) {
+            Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+            toggler.focus();
+        }
     });
 
 });
