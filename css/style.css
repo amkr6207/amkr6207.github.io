@@ -209,16 +209,6 @@ section.resume-section {
   margin-top: 0.5rem;
 }
 
-/* Skills Icons */
-.dev-icons {
-  font-size: 3rem;
-  margin-bottom: 3rem;
-}
-
-.dev-icons .list-inline-item i:hover {
-  color: var(--bs-primary);
-}
-
 /* Responsive Behavior */
 @media (max-width: 991.98px) {
   #sideNav {
